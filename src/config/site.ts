@@ -42,7 +42,7 @@ export const site = {
   firstName: "Abdul",
   url: "https://muqeet-portfolio-alpha.vercel.app/",
   quote: { text: "", author: "" },
-  profileImages: ["/dp_2.jpg"],
+  profileImages: ["/images/abdul-muqeet.jpg"],
   bannerImage: "/images/cover.jpg",
   socialBannerImage: "/social-banner.png",
   initials: "AM",

@@ -106,6 +106,7 @@
   --hover: rgba(255, 255, 255, 0.05);
   --card: #101010;
   --chip: #161616;
+  --portrait-paper: #c8c7c1;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-sans: 'Amiamie', 'Inter', system-ui, sans-serif;
   --font-amiamie-round: 'Amiamie-Round', sans-serif;
@@ -122,6 +123,7 @@
   --hover: rgba(0, 0, 0, 0.04);
   --card: #ffffff;
   --chip: #f4f4f5;
+  --portrait-paper: #eeede8;
 }
 
 /* Smooth transitions for theme color variables */
@@ -171,6 +173,21 @@ body {
 /* Repeating Linear Gradient Stripes */
 .bg-stripes {
   background-image: repeating-linear-gradient(315deg, var(--stripe) 0, var(--stripe) 1px, transparent 1px, transparent 7px);
+}
+
+.profile-print {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4 / 5;
+  background-color: var(--portrait-paper);
+}
+
+.profile-print::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(20 20 18 / 13%) 0.4px, transparent 0.8px) 0 0 / 3px 3px;
 }
 
 /* Custom Scrollbar */

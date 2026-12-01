@@ -15,23 +15,27 @@ export function Hero({ onOpenPalette }: { onOpenPalette?: () => void }) {
   return (
     <section aria-labelledby="profile-heading">
       <Shell className="px-5 py-6 sm:px-8 sm:py-9">
-        <div className="flex items-start gap-3.5 sm:gap-4">
-          <div className="relative size-14 shrink-0 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--chip)] sm:size-[68px]">
-            <img
-              src={site.profileImages[imgIndex]}
-              alt=""
-              width={68}
-              height={68}
-              className="h-full w-full object-cover"
-            />
+        <div className="flex items-center gap-4 sm:gap-6">
+          <div className="relative w-20 shrink-0 rounded-sm border border-[var(--line)] bg-stripes p-1 sm:w-28 sm:p-1.5">
+            <div className="profile-print">
+              <img
+                src={site.profileImages[imgIndex]}
+                alt={`Portrait of ${site.name}`}
+                width={460}
+                height={460}
+                className="block size-full object-cover grayscale mix-blend-multiply"
+              />
+            </div>
             {site.profileImages.length > 1 && (
               <button
                 type="button"
                 onClick={nextProfileImage}
                 aria-label="Switch profile image"
-                className="absolute inset-0 flex items-end justify-end p-1.5 text-white"
+                className="absolute inset-0 flex items-end justify-end rounded-sm p-2 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fg)]"
               >
-                <RotateCw size={14} aria-hidden="true" />
+                <span className="rounded-full bg-black/75 p-1">
+                  <RotateCw size={14} aria-hidden="true" />
+                </span>
               </button>
             )}
           </div>
@@ -49,7 +53,7 @@ export function Hero({ onOpenPalette }: { onOpenPalette?: () => void }) {
               type="button"
               onClick={onOpenPalette}
               aria-label="Open command palette"
-              className="ml-auto hidden items-center gap-1.5 rounded-lg border border-[var(--line)] px-2.5 py-1.5 font-mono text-xs text-[var(--muted)] hover:text-[var(--fg)] sm:flex"
+              className="ml-auto hidden items-center gap-1.5 self-start rounded-lg border border-[var(--line)] px-2.5 py-1.5 font-mono text-xs text-[var(--muted)] hover:text-[var(--fg)] sm:flex"
             >
               <Search size={13} aria-hidden="true" /> ⌘K
             </button>
