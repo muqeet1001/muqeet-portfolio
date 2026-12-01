@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Download, MapPin, RotateCw, Search } from "lucide-react";
+import { MapPin, RotateCw, Search } from "lucide-react";
 import { Shell } from "@/components/Layout";
 import { site } from "@/config/site";
 
@@ -78,14 +78,7 @@ export function Hero({ onOpenPalette }: { onOpenPalette?: () => void }) {
               rel="noopener noreferrer"
               className="inline-flex min-h-10 items-center text-[13px] font-medium text-[var(--fg)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-current"
             >
-              View résumé
-            </a>
-            <a
-              href={site.socials.resume}
-              download
-              className="inline-flex min-h-10 items-center gap-1.5 text-[13px] font-medium text-[var(--fg)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-current"
-            >
-              <Download size={14} aria-hidden="true" /> Download résumé
+              Résumé
             </a>
           </div>
         </div>

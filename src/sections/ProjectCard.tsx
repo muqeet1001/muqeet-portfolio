@@ -8,19 +8,21 @@ export function ProjectCard({ project }: { project: Project }) {
   const [showDetails, setShowDetails] = useState(false);
   const detailsId = useId();
   const study = project.caseStudy;
+  const screenshot = study?.screenshot;
+  const cover = screenshot?.src ?? project.image;
 
   return (
     <article className="flex h-full flex-col rounded-xl border border-[var(--line)] bg-[var(--card)] p-5 shadow-sm transition-colors hover:border-[var(--soft)]">
-      {project.image && (
-        <div className="-mx-5 -mt-5 mb-4 overflow-hidden rounded-t-[11px] border-b border-[var(--line)] bg-[var(--chip)]">
+      {cover && (
+        <div className={`-mx-5 -mt-5 mb-4 overflow-hidden rounded-t-[11px] border-b border-[var(--line)] ${screenshot ? "aspect-[7/5] bg-[#f1f2f0] p-2.5" : "aspect-[2/1] bg-[var(--chip)]"}`}>
           <img
-            src={project.image}
-            alt={project.imageAlt ?? ""}
-            width={1120}
-            height={560}
+            src={cover}
+            alt={screenshot?.alt ?? project.imageAlt ?? ""}
+            width={screenshot?.width ?? 1120}
+            height={screenshot?.height ?? 560}
             loading="lazy"
             decoding="async"
-            className="aspect-[2/1] w-full object-cover"
+            className={`block size-full ${screenshot ? "object-contain" : "object-cover"}`}
           />
         </div>
       )}
@@ -62,19 +64,18 @@ export function ProjectCard({ project }: { project: Project }) {
                     )}
                     {study && (
                       <>
-                        <figure>
-                          <img
-                            src={study.screenshot.src}
-                            alt={study.screenshot.alt}
-                            width={study.screenshot.width}
-                            height={study.screenshot.height}
-                            decoding="async"
-                            className="block h-auto w-full rounded-lg border border-[var(--line)]"
-                          />
-                          <figcaption className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">
-                            {study.screenshot.caption}
-                          </figcaption>
-                        </figure>
+                        <p className="text-sm leading-relaxed text-[var(--muted)]">
+                          {study.screenshot.caption}{" "}
+                          <a
+                            href={study.screenshot.src}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`View full-size ${project.title} screenshot`}
+                            className="text-[var(--fg)] underline underline-offset-4"
+                          >
+                            View full-size screenshot
+                          </a>
+                        </p>
                         <dl className="divide-y divide-[var(--line)]">
                           {study.steps.map((step) => (
                             <div key={step.label} className="py-2.5">

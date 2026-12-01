@@ -37,7 +37,7 @@ export function SideIndex() {
 
   return (
     <aside className="fixed top-[26vh] left-[calc(50%+410px)] pointer-events-auto hidden xl:flex flex-col gap-3.5 z-30">
-      <h3 className="font-mono text-[10px] font-bold tracking-[0.2em] text-[var(--soft)] uppercase mb-1">
+      <h3 className="font-mono text-xs font-bold tracking-[0.2em] text-[var(--muted)] uppercase mb-1">
         INDEX
       </h3>
       {INDEX_ITEMS.map((item) => {
@@ -46,9 +46,10 @@ export function SideIndex() {
           <a
             key={item.id}
             href={`/#${item.id}`}
+            aria-current={isActive ? "location" : undefined}
             className={`group flex items-center gap-2.5 font-mono text-[12px] font-medium tracking-[0.05em] transition-all duration-300 ${isActive
                 ? "text-[var(--fg)] font-semibold"
-                : "text-[var(--soft)] hover:text-[var(--muted)]"
+                : "text-[var(--muted)] hover:text-[var(--fg)]"
               }`}
           >
             <span
